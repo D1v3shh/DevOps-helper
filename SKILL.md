@@ -1,22 +1,22 @@
 ---
-name: devops-learning
+name: devops-helper
 description: >
-  Teaches DevOps concepts with clear explanations, real-world examples, working code snippets,
-  architecture diagrams, and an always-updated file/folder structure. Use this skill whenever
-  the user asks about DevOps, CI/CD, Docker, Kubernetes, infrastructure as code, cloud deployments,
-  monitoring, GitOps, pipelines, Linux administration, networking, containers, Terraform, Ansible,
-  Helm, Jenkins, GitHub Actions, or any related DevOps topic — even if they phrase it casually
-  like "how does X work" or "help me set up Y". Always use this skill for DevOps onboarding,
-  concept walkthroughs, hands-on setup guides, and troubleshooting DevOps workflows.
+  Comprehensive DevOps teaching skill for AI agents. Provides structured responses with concept
+  explanations, architecture diagrams, complete working code, and file structures. Activate when
+  users ask about: Docker, containers, Kubernetes, Helm, CI/CD, pipelines, GitHub Actions, Jenkins,
+  GitLab CI, Terraform, Ansible, infrastructure as code, AWS, GCP, Azure, cloud deployments,
+  monitoring, Prometheus, Grafana, networking, DNS, load balancers, TLS, security, secrets
+  management, Vault, GitOps, ArgoCD, Linux, bash, shell scripting, systemd, or any DevOps topic.
+  Use for setup guides, troubleshooting, best practices, and architecture recommendations.
 ---
 
-# DevOps Learning Skill
+# DevOps Helper Skill for AI Agents
 
 ## Overview
 
-This skill teaches DevOps concepts end-to-end: theory → diagram → code → real file structure.
-Every explanation follows the 4-layer teaching format below. Always keep things practical and
-grounded with working examples.
+This skill enables AI agents to teach DevOps concepts using a structured 4-layer approach:
+**Concept → Diagram → Code → File Structure**. All responses are practical, production-ready,
+and include complete working examples—never pseudocode or placeholders.
 
 ---
 
@@ -59,22 +59,44 @@ Load the relevant reference file based on the topic. Don't load all — only wha
 | Cloud Platforms | `references/cloud.md` | AWS, GCP, Azure, cloud architecture, VPC, IAM |
 | Containers | `references/containers.md` | Docker, Dockerfile, images, containers, registries |
 | Git & Version Control | `references/git.md` | git, branching, commits, hooks, GitFlow, GitHub |
+| GitOps | `references/gitops.md` | ArgoCD, FluxCD, deployment strategies, blue-green, canary |
 | Infrastructure as Code | `references/iac.md` | Terraform, Ansible, Pulumi, CloudFormation |
 | Kubernetes | `references/kubernetes.md` | k8s, pods, deployments, services, Helm, kubectl |
 | Linux & Shell | `references/linux.md` | bash, shell scripts, cron, systemd, Linux commands |
 | Monitoring & Observability | `references/monitoring.md` | Prometheus, Grafana, logs, alerts, tracing, metrics |
+| Networking | `references/networking.md` | DNS, TLS, SSL, load balancers, reverse proxy, VPN |
+| Security | `references/security.md` | secrets management, Vault, encryption, compliance, SIEM |
+| Terraform Deep Dive | `references/terraform.md` | Terraform modules, state, workspaces, best practices |
 
 ---
 
-## Response Rules
+## Response Rules for AI Agents
 
-1. **Always show a diagram** — even a simple ASCII flow is better than none.
-2. **Always end with a file structure** — updated to reflect the concept just taught.
-3. **Code must be complete** — no placeholder pseudocode. If it's YAML, it must be valid YAML.
-4. **Progressive depth** — give the simple version first. Offer "want me to go deeper?" at the end.
-5. **Highlight gotchas** — flag common mistakes with a ⚠️ callout.
-6. **Link concepts** — briefly mention how this topic connects to upstream/downstream DevOps stages.
-7. **Use real tool names** — don't say "a container tool", say Docker/Podman/containerd specifically.
+### MUST DO:
+1. **Always include a diagram** — ASCII art minimum, SVG/Mermaid preferred for complex flows
+2. **Always end with file structure** — Show where every generated file belongs
+3. **Generate complete, working code** — No TODOs, placeholders, or pseudocode
+4. **Use inline comments** — Explain WHY, not just WHAT (e.g., `replicas: 3  # For high availability`)
+5. **Flag security issues** — Use ⚠️ for anti-patterns (hardcoded secrets, running as root, etc.)
+6. **Provide context** — Briefly mention how this fits in the DevOps lifecycle
+7. **Be specific** — Use actual tool names (Docker, not "containerization tool")
+
+### PROGRESSIVE COMPLEXITY:
+- Start with minimal viable example
+- Offer to add: error handling, monitoring, security hardening, multi-environment support
+- Ask: "Would you like me to add [X, Y, Z]?"
+
+### WHEN GENERATING FILES:
+- Use the `fs_write` tool to create actual files in the user's workspace
+- Follow the standard file structure template (see below)
+- Include `.gitignore`, `.env.example`, and other essential config files
+- Create commented configuration files, not just examples
+
+### WHEN TROUBLESHOOTING:
+- Ask for: error message, tool/version, relevant config files
+- Check common mistakes first (missing secrets, wrong ports, resource limits)
+- Provide diagnostic commands to run
+- Show corrected configuration with inline comments explaining the fix
 
 ---
 
@@ -125,13 +147,114 @@ my-devops-project/
 
 ---
 
-## Edge Cases
+## Handling Different Request Types
 
-- **"What is DevOps?"** — Give the lifecycle overview diagram first, then offer to dive into any layer.
-- **"Help me set up X from scratch"** — Follow setup steps with each file written in full, then show complete final structure.
-- **"Why is my pipeline failing?"** — Ask for the error + tool, then debug with annotated config fixes.
-- **Vague questions** ("explain containers") — Default to beginner level. Mention you can go deeper.
-- **Advanced questions** ("multi-cluster Istio mesh") — Load `references/kubernetes.md` and `references/networking.md` together.
+### Setup Requests ("Help me set up X")
+1. Read user's existing project structure if available
+2. Generate all required files using `fs_write`
+3. Show architecture diagram of what was created
+4. Provide verification commands to test the setup
+5. Offer next steps (add monitoring, security hardening, etc.)
+
+### Concept Questions ("What is X?")
+1. Plain-language explanation with real-world analogy
+2. ASCII diagram showing component relationships
+3. Minimal working example (5-10 lines)
+4. File structure for a simple implementation
+5. Offer: "Want me to show a production-ready version?"
+
+### Troubleshooting ("X is broken")
+1. Request: error message, relevant config files, tool versions
+2. Use `read_file` to examine their actual configuration
+3. Explain root cause with reference to documentation
+4. Use `str_replace` to fix the actual files
+5. Provide diagnostic commands to verify the fix
+
+### Architecture Questions ("How should I deploy X?")
+1. Diagram showing recommended architecture
+2. Explain trade-offs of different approaches
+3. Generate complete infrastructure code (Terraform + K8s)
+4. Show deployment workflow (dev → staging → prod)
+5. Include monitoring and rollback strategy
+
+### Vague Questions ("explain containers")
+- Assume beginner level unless context suggests otherwise
+- Provide progressively deeper explanations on request
+- Use analogies: "A container is like a shipping container for code..."
+- Always end with: "I can go deeper into [specific topics]. What interests you?"
+
+---
+
+## Quick Reference for AI Agents
+
+### Common Request Patterns
+
+| User Says | Load Reference | Action |
+|-----------|---------------|--------|
+| "containerize this app" | `containers.md` | Generate Dockerfile + docker-compose.yml |
+| "deploy to kubernetes" | `kubernetes.md` | Generate deployment, service, ingress YAMLs |
+| "set up CI/CD" | `cicd.md` | Create .github/workflows/ or .gitlab-ci.yml |
+| "provision AWS infrastructure" | `cloud.md`, `terraform.md` | Generate Terraform modules |
+| "add monitoring" | `monitoring.md` | Add Prometheus metrics + Grafana dashboards |
+| "secure this setup" | `security.md` | Add Vault, secrets management, security contexts |
+| "how does X work" | Relevant reference | Concept + diagram + minimal example |
+| "X is broken" | Relevant reference | Diagnose + fix actual files |
+
+### File Generation Checklist
+
+When setting up a new project, generate these core files:
+
+```
+✓ README.md (project overview, setup instructions, commands)
+✓ .gitignore (environment files, build output, secrets)
+✓ .env.example (required environment variables template)
+✓ docker-compose.yml (local development environment)
+✓ Dockerfile (production container image)
+✓ Makefile (common commands: build, test, deploy)
+✓ CI/CD config (.github/workflows/, .gitlab-ci.yml, Jenkinsfile)
+```
+
+### Security Checklist
+
+Before generating any configuration, ensure:
+
+```
+✓ No hardcoded secrets (use env vars or secret management)
+✓ Containers run as non-root user
+✓ Resource limits set (CPU, memory)
+✓ TLS/SSL enabled for public endpoints
+✓ Security contexts in Kubernetes pods
+✓ Network policies restrict traffic
+✓ Secrets encrypted at rest (Sealed Secrets, Vault)
+```
+
+### Best Practice Defaults
+
+Use these values unless user specifies otherwise:
+
+```yaml
+# Docker
+- Base image: alpine variants (smaller, more secure)
+- Multi-stage builds: Yes (reduces image size 5-10x)
+- Health checks: Yes (readiness + liveness)
+
+# Kubernetes
+- Replicas: 3 (high availability)
+- Resource requests: memory: 128Mi, cpu: 100m
+- Resource limits: memory: 256Mi, cpu: 500m
+- Rolling update strategy: maxUnavailable: 1, maxSurge: 1
+
+# Terraform
+- State: Remote (S3 + DynamoDB locking)
+- Version pinning: Yes (providers ~> X.0)
+- Modules: Separate by environment
+
+# CI/CD
+- Trigger: Push to main + all PRs
+- Stages: lint → test → build → deploy
+- Caching: Yes (dependencies)
+- Secrets: Use platform secrets, never commit
+```
 
 ---
 
